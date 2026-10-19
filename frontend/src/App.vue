@@ -1,4 +1,4 @@
-<script setup>
+<!-- <script setup>
 import { ref } from 'vue'
 import { auth, api, BASE } from './api'
 import Operations from './views/Operations.vue'
@@ -65,4 +65,6 @@ button.ghost { background: #fff; color: #1d2733; border: 1px solid #c5ccd3 }
 main { padding: 24px; max-width: 1100px; margin: 0 auto }
 table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden }
 th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e6eaee }
-</style>
+</style> -->
+
+<template><RouterView /></template>
