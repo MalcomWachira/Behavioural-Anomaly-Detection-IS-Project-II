@@ -60,3 +60,15 @@ import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, OneToOne,
   @Column() warehouse_aor: string;
   @ManyToOne(() => User, { nullable: true }) lastUpdatedBy: User;
 }
+@Entity() export class AdminActionLog {
+  @PrimaryGeneratedColumn() log_id: number;
+  @ManyToOne(() => User) admin: User;
+  @Column() action: string; // ADJUST_AOR | REVOKE_SESSION
+  @Column() target_user_id: string;
+  @Column() target_label: string; // target user's name, kept for readability
+  @Column({ nullable: true }) session_id: string;
+  @Column({ type: 'text', nullable: true }) old_value: string;
+  @Column({ type: 'text', nullable: true }) new_value: string;
+  @Column({ type: 'text' }) reason: string;
+  @CreateDateColumn() timestamp: Date;
+}
