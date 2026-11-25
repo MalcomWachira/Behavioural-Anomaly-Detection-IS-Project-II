@@ -1,0 +1,21 @@
+:root { --ink:#141414; --bg:#efefef; --line:#e3e3e3; --mute:#7b7b7b; --red:#c62828; --redbg:#fdeeee; --amb:#8a6100; --ambbg:#fff2c9; --grn:#1b6e2f; --grnbg:#dff5e3; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace }
+* { box-sizing: border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font-family: Inter, system-ui, sans-serif; font-size:14px }
+.mono, .lbl { font-family:var(--mono) } .lbl { font-size:10.5px; letter-spacing:.08em; color:var(--mute); text-transform:uppercase }
+.page { max-width:1060px; margin:0 auto; padding:24px 20px }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px }
+.btn { padding:8px 14px; border-radius:6px; border:1px solid var(--ink); background:var(--ink); color:#fff; font:inherit; font-weight:600; cursor:pointer }
+.btn.ghost { background:#fff; color:var(--ink); border-color:#cfcfcf } .btn.sm { padding:5px 10px; font-size:12.5px }
+input, select { padding:8px 10px; border:1px solid #d4d4d4; border-radius:6px; font:inherit; background:#fafafa }
+table { width:100%; border-collapse:collapse } th { text-align:left; font:10.5px var(--mono); letter-spacing:.08em; color:var(--mute); padding:10px 14px; background:#fafafa; border-bottom:1px solid var(--line) }
+td { padding:12px 14px; border-bottom:1px solid #eee } tr.high td { background:#fff6f6 } tr.click { cursor:pointer }
+.pill { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:12px; font:600 11px var(--mono) }
+.pill::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor }
+.Low { background:var(--grnbg); color:var(--grn) } .Medium { background:var(--ambbg); color:var(--amb) } .High { background:var(--redbg); color:var(--red) }
+/* top bar */
+.bar { display:flex; align-items:center; gap:14px; background:#fff; border-bottom:1px solid var(--line); padding:10px 24px }
+.logo { display:inline-grid; place-items:center; width:28px; height:28px; background:var(--ink); color:#fff; border-radius:6px; margin-right:8px }
+.sep { width:1px; height:24px; background:var(--line) } .avatar { width:28px; height:28px; border-radius:50%; background:#d9d9d9; display:grid; place-items:center; font-size:11px; font-weight:700 }
+.bar a { color:var(--mute); text-decoration:none } .bar a.router-link-active { color:var(--ink); font-weight:600 }
+.chips { margin-left:auto; display:flex; gap:8px; align-items:center }
+.chip { border:1px solid var(--line); border-radius:6px; padding:4px 10px; font-size:12.5px } .chip i { font:normal 10px var(--mono); color:var(--mute); margin-right:8px }

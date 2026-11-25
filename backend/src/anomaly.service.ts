@@ -65,6 +65,7 @@ export class AnomalyService {
       request_frequency: sc.frequency_per_minute, duration: sc.session_duration,
       outside_hours: logs.some((l) => l.is_outside_working_hours), outside_aor: logs.some((l) => l.is_outside_assigned_aor),
       assigned_aor: u.assigned_aor, origin_aor: sc.session.origin_aor,
+      session_active: sc.session.is_active,
     };
   }
 

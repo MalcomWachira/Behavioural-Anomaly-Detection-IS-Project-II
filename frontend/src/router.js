@@ -12,6 +12,7 @@ const router = createRouter({
     { path: '/cargo', component: CargoView, meta: { roles: ['Dispatcher', 'Inventory_Manager'] } },
     { path: '/inventory', component: InventoryView, meta: { roles: ['Inventory_Manager'] } },
     { path: '/admin/dashboard', component: AdminDashboard, meta: { roles: ['Administrator'] } },
+    // { path: '/admin/activity', component: ActivityView, meta: { roles: ['Administrator'] } },
     { path: '/:pathMatch(.*)*', redirect: '/login' },
   ],
 })

@@ -3,14 +3,14 @@ import { TypeOrmModule, InjectRepository } from '@nestjs/typeorm';
 import { JwtModule } from '@nestjs/jwt';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
-import { AnomalyScore, AuditLog, Dispatch, Inventory, Role, Session, User } from './entities';
+import { AdminActionLog, AnomalyScore, AuditLog, Dispatch, Inventory, Role, Session, User } from './entities';
 import { AdminController, AuthController, InventoryController, RecordsController } from './controllers';
 import { AnomalyService } from './anomaly.service';
 import { AlertGateway } from './alert.gateway';
 import { RcAbacGuard } from './rc-abac.guard';
 import { AuditInterceptor } from './audit.interceptor';
 
-const ENTITIES = [Role, User, Session, AuditLog, AnomalyScore, Dispatch, Inventory];
+const ENTITIES = [Role, User, Session, AuditLog, AnomalyScore, Dispatch, Inventory,  AdminActionLog];
 
 @Injectable() class SeedService implements OnModuleInit {
   constructor(@InjectRepository(Role) private roles: Repository<Role>, @InjectRepository(User) private users: Repository<User>, @InjectRepository(Inventory) private inv: Repository<Inventory>) {}
