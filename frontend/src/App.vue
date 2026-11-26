@@ -67,4 +67,8 @@ table { width: 100%; border-collapse: collapse; background: #fff; border-radius:
 th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e6eaee }
 </style> -->
 
-<template><RouterView /></template>
+<script setup>
+import AppDialog from './components/AppDialog.vue'
+</script>
+<template><RouterView /><AppDialog /></template>
+

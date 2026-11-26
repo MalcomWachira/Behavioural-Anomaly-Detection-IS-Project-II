@@ -85,6 +85,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { io } from 'socket.io-client'
 import { api, BASE } from '../api'
 import TopBar from '../components/TopBar.vue'
+import { ask, notify } from '../dialog'
 
 const alerts = ref([]), sum = ref({ active_sessions: 0, flagged: 0, high: 0 }), sel = ref(null), live = ref(false)
 let socket, timer
@@ -102,34 +103,44 @@ const ts = (d) => new Date(d).toLocaleString('sv').slice(0, 16)
 const sid = (a) => 'SES-' + a.session_id.slice(0, 4).toUpperCase(), uid = (a) => 'USR-' + a.user_id.slice(0, 4).toUpperCase()
 const clock = (d) => new Date(d).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
 const dismiss = (a) => { alerts.value = alerts.value.filter((x) => x !== a); sel.value = null }
+const aor = ['Nairobi West', 'Nairobi East', 'Nairobi Central', 'Eastlands']
+
+// async function adjust(a) {
+//   const aor = prompt(`New assigned AOR for ${a.full_name}:`, a.assigned_aor)
+//   if (aor) { await api(`/admin/users/${a.user_id}/aor`, { method: 'PATCH', body: { assigned_aor: aor } }); a.assigned_aor = aor }
+// }
 async function adjust(a) {
-  const aor = prompt(`New assigned AOR for ${a.full_name}:`, a.assigned_aor)
-  if (aor) { await api(`/admin/users/${a.user_id}/aor`, { method: 'PATCH', body: { assigned_aor: aor } }); a.assigned_aor = aor }
+  const options = aor.includes(a.assigned_aor) ? aor : [a.assigned_aor, ...AORS]
+  const r = await ask({ title: 'Adjust user attributes', message: `${a.full_name} (${uid(a)}) · currently assigned to ${a.assigned_aor}`, confirmText: 'Save AOR',
+    fields: [{ key: 'aor', label: 'Assigned AOR', type: 'select', options, value: a.assigned_aor }, { key: 'reason', label: 'Reason for change (logged)', required: true }] })
+  if (!r || r.aor === a.assigned_aor) return
+  await api(`/admin/users/${a.user_id}/aor`, { method: 'PATCH', body: { assigned_aor: r.aor, reason: r.reason } })
+  a.assigned_aor = r.aor; notify('Assigned AOR updated')
+}
+async function revoke(a) {
+  const r = await ask({ title: 'Revoke this session?', danger: true, confirmText: 'Revoke session',
+    message: `${a.full_name} (${uid(a)}) on ${a.host_pc} will be signed out immediately and must log in again.`,
+    fields: [{ key: 'reason', label: 'Reason for revoking (logged)', required: true }] })
+  if (!r) return
+  await api(`/admin/sessions/${a.session_id}/revoke`, { method: 'PATCH', body: { reason: r.reason } })
+  a.session_active = false; notify('Session revoked')
 }
 // async function revoke(a) {
-//   const r = await ask({ title: 'Revoke this session?', danger: true, confirmText: 'Revoke session',
-//     message: `${a.full_name} (${uid(a)}) on ${a.host_pc} will be signed out immediately and must log in again.`,
-//     fields: [{ key: 'reason', label: 'Reason for revoking (logged)', required: true }] })
-//   if (!r) return
-//   await api(`/admin/sessions/${a.session_id}/revoke`, { method: 'PATCH', body: { reason: r.reason } })
-//   a.session_active = false; notify('Session revoked')
-// }
-async function revoke(a) {
-  const reason = prompt(
-    `Revoke this session?\n\n${a.full_name} (${uid(a)}) on ${a.host_pc} will be signed out immediately and must log in again.\n\nReason for revoking (required):`
-  )
+//   const reason = prompt(
+//     `Revoke this session?\n\n${a.full_name} (${uid(a)}) on ${a.host_pc} will be signed out immediately and must log in again.\n\nReason for revoking (required):`
+//   )
   
-  // If the user clicks "Cancel" (returns null) or leaves it blank
-  if (!reason || !reason.trim()) return
+//   // If the user clicks "Cancel" (returns null) or leaves it blank
+//   if (!reason || !reason.trim()) return
 
-  await api(`/admin/sessions/${a.session_id}/revoke`, { 
-    method: 'PATCH', 
-    body: { reason: reason.trim() } 
-  })
+//   await api(`/admin/sessions/${a.session_id}/revoke`, { 
+//     method: 'PATCH', 
+//     body: { reason: reason.trim() } 
+//   })
   
-  a.session_active = false
-  notify('Session revoked')
-}
+//   a.session_active = false
+//   notify('Session revoked')
+// }
 
 async function exportAudit(a) {
   const logs = await api(`/admin/alerts/${a.session_id}/audit`)
