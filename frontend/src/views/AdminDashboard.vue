@@ -103,7 +103,7 @@ const ts = (d) => new Date(d).toLocaleString('sv').slice(0, 16)
 const sid = (a) => 'SES-' + a.session_id.slice(0, 4).toUpperCase(), uid = (a) => 'USR-' + a.user_id.slice(0, 4).toUpperCase()
 const clock = (d) => new Date(d).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
 const dismiss = (a) => { alerts.value = alerts.value.filter((x) => x !== a); sel.value = null }
-const aor = ['Nairobi West', 'Nairobi East', 'Nairobi Central', 'Eastlands']
+const aor  = ['Nairobi West', 'Nairobi East', 'Nairobi Central', 'Eastlands']
 
 // async function adjust(a) {
 //   const aor = prompt(`New assigned AOR for ${a.full_name}:`, a.assigned_aor)
